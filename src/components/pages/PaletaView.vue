@@ -96,6 +96,7 @@
       }
     } else {
       colorSelected.value = undefined;
+      desiredQuantity.value = 500;
     }
   }
 
