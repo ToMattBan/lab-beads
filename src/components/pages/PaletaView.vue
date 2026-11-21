@@ -28,9 +28,9 @@
 
       <figure class="quantity-picker">
         <div v-if="!colorSelected || colorSelected.stock > 0">
-          <button @click="removeQuantity"><img src="../../assets/icons/remove-icon.svg"></button>
-          <div class="quantity">{{ desiredQuantity }}</div>
-          <button @click="addQuantity"><img src="../../assets/icons/add-icon.svg"></button>
+          <button :disabled="!colorSelected" @click="removeQuantity"><img src="../../assets/icons/remove-icon.svg"></button>
+          <div :class="['quantity', {'disabled': !colorSelected}]">{{ desiredQuantity }}</div>
+          <button :disabled="!colorSelected" @click="addQuantity"><img src="../../assets/icons/add-icon.svg"></button>
         </div>
 
         <div v-else>
@@ -87,8 +87,10 @@
     if (color.selected === true) {
       colorSelected.value = color;
 
-      if (desiredQuantity.value >= colorSelected.value.stock) {
-        desiredQuantity.value = colorSelected.value.stock;
+      const stock = colorSelected.value.stock;
+      if (desiredQuantity.value >= stock) {
+        const maxQuantity = stock < 500 ? stock : Math.floor(stock / 500) * 500;
+        desiredQuantity.value = maxQuantity;
       } else if (desiredQuantity.value === 0) {
         desiredQuantity.value = 500;
       }
@@ -258,6 +260,10 @@ article {
             border-radius: 4px;
             border: solid 1px gray;
 
+            &:disabled {
+              background-color: rgb(227, 227, 227);
+            }
+
             img {
               width: 30px;
             }
@@ -270,6 +276,10 @@ article {
             font-family: 'Jersey';
             letter-spacing: 3px;
             font-size: 1.6em;
+
+            &.disabled {
+              color: gray;
+            }
           }
         }
       }
