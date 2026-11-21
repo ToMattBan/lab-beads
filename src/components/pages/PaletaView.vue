@@ -296,6 +296,7 @@ article {
       span {
         font-size: 1.5rem;
         font-weight: 300;
+        font-weight: 500;
       }
     }
 
