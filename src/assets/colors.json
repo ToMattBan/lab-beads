@@ -45,7 +45,7 @@
       {
         "cod": "A09",
         "hexaCode": "#D70427",
-        "stock": 500
+        "stock": 0
       },
       {
         "cod": "A10",
@@ -814,7 +814,7 @@
       },
       {
         "cod": "G13",
-        "hexaCode": "#A74F22",
+        "hexaCode": "#914119",
         "stock": 3500
       },
       {
