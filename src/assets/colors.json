@@ -95,12 +95,12 @@
       {
         "cod": "A19",
         "hexaCode": "#FFF421",
-        "stock": 1100
+        "stock": 0
       },
       {
         "cod": "A20",
         "hexaCode": "#FEF684",
-        "stock": 1600
+        "stock": 500
       },
       {
         "cod": "A21",
@@ -140,7 +140,7 @@
       {
         "cod": "B03",
         "hexaCode": "#353535",
-        "stock": 2000
+        "stock": 1000
       },
       {
         "cod": "B04",
@@ -545,12 +545,12 @@
       {
         "cod": "E09",
         "hexaCode": "#C66845",
-        "stock": 2750
+        "stock": 1650
       },
       {
         "cod": "E10",
         "hexaCode": "#F4B570",
-        "stock": 7150
+        "stock": 4950
       },
       {
         "cod": "E11",
@@ -565,7 +565,7 @@
       {
         "cod": "E13",
         "hexaCode": "#E2A071",
-        "stock": 4950
+        "stock": 3850
       },
       {
         "cod": "E14",
@@ -635,7 +635,7 @@
       {
         "cod": "F02",
         "hexaCode": "#734E3D",
-        "stock": 4450
+        "stock": 3350
       },
       {
         "cod": "F03",
