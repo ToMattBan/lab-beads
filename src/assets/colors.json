@@ -140,7 +140,7 @@
       {
         "cod": "B03",
         "hexaCode": "#353535",
-        "stock": 1000
+        "stock": 0
       },
       {
         "cod": "B04",
@@ -335,7 +335,7 @@
       {
         "cod": "C17",
         "hexaCode": "#0680BC",
-        "stock": 3200
+        "stock": 2200
       },
       {
         "cod": "C18",
@@ -365,7 +365,7 @@
       {
         "cod": "C23",
         "hexaCode": "#CDE7FE",
-        "stock": 6400
+        "stock": 5300
       },
       {
         "cod": "C24",
@@ -970,7 +970,7 @@
       {
         "cod": "H19",
         "hexaCode": "#FAB5CA",
-        "stock": 500
+        "stock": 0
       },
       {
         "cod": "H20",
