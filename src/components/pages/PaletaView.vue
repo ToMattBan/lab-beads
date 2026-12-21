@@ -1,6 +1,7 @@
 <template>
   <article v-if="paletaSelected">
     <section class="sample">
+      <button class="arrow-previous" @click="changePaleta('previous')"><img src="../../assets/icons/previous-icon.svg"></button>
       <div>{{ paletaSelected.name }}</div>
 
       <div class="colors-container">
@@ -13,6 +14,8 @@
           <span>{{ color.cod }}</span>
         </div>
       </div>
+
+      <button class="arrow-next" @click="changePaleta('next')"><img src="../../assets/icons/next-icon.svg"></button>
     </section>
 
     <section class="pickers">
@@ -54,23 +57,27 @@
 </template>
 
 <script setup lang="ts">
-  import { reactive, ref } from 'vue';
-  import { useRoute } from 'vue-router';
+  import { computed, ref } from 'vue';
+  import { useRoute, useRouter } from 'vue-router';
 
-  import type { IColor } from '@/interfaces/interfaces';
+  import type { IColor, IColorGroup } from '@/interfaces/interfaces';
   import colorsRaw from '../../assets/colors.json';
   import { useCartStore } from '../../stores/cart.ts';
 
   const route = useRoute();
+  const router = useRouter();
   const namePaleta = route.query.name;
   const cartStore = useCartStore();
 
   interface IRowColor extends IColor { selected: boolean; }
 
-  const paletaSelected = colorsRaw.find((paleta) => paleta.name === namePaleta);
-  const colorsFromPaleta = reactive<IRowColor[]>(paletaSelected ?
-    paletaSelected.colors.map((c) => { return { ...c, selected: false }; }) :
-    []);
+  const indexPaletaSelected = ref<number>(colorsRaw.findIndex((paleta) => paleta.name === namePaleta));
+  const paletaSelected = ref<IColorGroup | undefined>(colorsRaw[indexPaletaSelected.value]);
+  const colorsFromPaleta = computed(() => {
+    return paletaSelected.value ?
+      paletaSelected.value.colors.map((c) => { return { ...c, selected: false }; }) :
+      [];
+  });
 
   const error = ref<string | null>(null);
 
@@ -79,7 +86,7 @@
 
   function selectColor(color: IRowColor) {
     const originalState = color.selected;
-    colorsFromPaleta.forEach((color) => color.selected = false);
+    colorsFromPaleta.value.forEach((color) => color.selected = false);
     color.selected = !originalState;
 
     error.value = null;
@@ -136,6 +143,29 @@
       stock: colorSelected.value.stock,
     }, desiredQuantity.value);
   }
+
+  function changePaleta(direction: 'previous' | 'next') {
+    let newIndex = 0;
+
+    if (direction === 'previous') {
+      newIndex = indexPaletaSelected.value - 1;
+
+      if (newIndex === -1) {
+        newIndex = colorsRaw.length - 1;
+      }
+    } else if (direction === 'next') {
+      newIndex = indexPaletaSelected.value + 1;
+
+      if (newIndex > colorsRaw.length - 1) {
+        newIndex = 0;
+      }
+    }
+
+    indexPaletaSelected.value = newIndex;
+    paletaSelected.value = colorsRaw[newIndex];
+
+    router.push({ query: { name: paletaSelected.value?.name } });
+  }
 </script>
 
 <style scoped>
@@ -147,7 +177,7 @@ article {
 
   @media screen and (min-width: 900px) {
     display: flex;
-    gap: 32px;
+    gap: 68px;
 
     section.sample {
       flex: 1;
@@ -159,6 +189,8 @@ article {
   }
 
   .sample {
+    position: relative;
+
     figcaption {
       font-size: 1.3rem;
       font-family: monospace;
@@ -203,6 +235,33 @@ article {
         }
       }
     }
+
+    button[class^="arrow"] {
+      position: absolute;
+      top: 50%;
+
+      display: flex;
+      aspect-ratio: 1/1;
+
+      background-color: lightgray;
+      border-radius: 100%;
+      border: solid 1px gray;
+
+      img {
+        width: 30px;
+      }
+
+      &.arrow-next {
+        right: 0;
+        transform: translateX(100%);
+      }
+
+      &.arrow-previous {
+        left: 0;
+        transform: translateX(-100%);
+      }
+    }
+
   }
 
   .pickers {
